@@ -2,13 +2,11 @@
 
 [![Status](https://img.shields.io/badge/Status-78%25%20Development-yellow)]()
 [![Platform](https://img.shields.io/badge/Platform-Termux%20%7C%20Ubuntu-black)]()
-[![Version](https://img.shields.io/badge/Version-1.4-blue)]()
 [![Author](https://img.shields.io/badge/Author-ZEKAI-red)]()
 [![Org](https://img.shields.io/badge/Org-GRADA%20SIBER%20NUSANTARA-purple)]()
 
-> ⚠️ **WARNING:** Tool ini masih dalam tahap pengembangan (**78%**).  
-> Beberapa hasil mungkin belum valid / belum terverifikasi penuh.  
-> Semua temuan yang tidak lolos validasi otomatis dipisahkan ke file `unverified.txt` agar tidak tercampur dengan hasil nyata.
+> ⚠️ **STATUS: 78% DEVELOPMENT**  
+> Beberapa modul masih dalam pengembangan. Temuan yang gagal validasi otomatis dipisahkan ke `unverified.txt` agar tidak tercampur dengan hasil nyata.
 
 ---
 
@@ -16,54 +14,61 @@
 
 Tool OSINT & Audit Keamanan Web otomatis berbasis **Bash + Python** untuk **Termux (Android)** dan **Ubuntu/Debian**.
 
-Fitur utama:
-- Passive OSINT (email, parameter, form, JavaScript, keyword)
+**Fitur:**
+- Passive OSINT (email, param, form, JS, keyword)
 - Crawl adaptif + thread-safe (thread-local session)
 - Validasi ketat anti false-positive
-- Deteksi file sensitif dengan signature verification
-- Verifikasi admin dashboard bocor
-- Verifikasi backdoor dengan exec-proof
-- Verifikasi shell upload dengan token
-- Verifikasi DB dump (score ≥ 5)
-- Verifikasi XSS (raw reflection) & SQLi (error + boolean diff)
-- Verifikasi kredensial (redirect non-login)
+- Sensitive file probe + signature verification
+- Admin dashboard leak verification
+- Backdoor verification (exec-proof)
+- Shell upload verification (token)
+- DB dump verification (score ≥ 5)
+- XSS raw-reflection & SQLi error/bool-diff verification
+- Credential bruteforce verification
 - WAF detection & bypass
 - GitHub developer discovery
-- Output live ke terminal + laporan tunggal `grada_cyber`
-- File `unverified.txt` terpisah untuk temuan yang belum valid
+- Live output + laporan tunggal `grada_cyber`
+- Pemisahan `unverified.txt`
 
 ---
 
-## ⚠️ Status Pengembangan: 78%
+## ⚠️ Status Modul (78%)
 
 | Modul | Status | Catatan |
 |---|---|---|
 | Passive OSINT | ✅ 95% | Stabil |
 | Crawl & Extract | ✅ 95% | Thread-safe |
-| Sensitive File Probe | ✅ 90% | Signature verified |
+| Sensitive Probe | ✅ 90% | Signature verified |
 | DB Dump Verify | ✅ 85% | Score ≥ 5 |
 | Admin Leak Verify | ✅ 85% | Multi-marker |
 | Backdoor Verify | ✅ 80% | Exec-proof token |
-| Shell Upload Verify | ⚠️ 70% | Tergantung target |
-| XSS Verify | ⚠️ 75% | Raw reflection only |
+| Shell Upload | ⚠️ 70% | Tergantung target |
+| XSS Verify | ⚠️ 75% | Raw reflection |
 | SQLi Verify | ⚠️ 75% | Error + bool diff |
 | NoSQL/LDAP/RCE/SSRF/XXE | ⚠️ 65% | Payload terbatas |
 | WAF Bypass | ⚠️ 70% | Header-based |
-| Bruteforce Credentials | ⚠️ 70% | Default wordlist |
+| Bruteforce | ⚠️ 70% | Default wordlist |
 | GitHub Discovery | ✅ 85% | API + metadata |
-| Report (`grada_cyber`) | ✅ 90% | Lengkap + unverified |
-
-> Temuan yang masuk `verified_data.txt` / `grada_cyber` sudah lolos validator.  
-> Temuan yang gagal validator masuk `unverified.txt` — **jangan dianggap valid**.
+| Report | ✅ 90% | Lengkap + unverified |
 
 ---
 
-## 📦 Instalasi (Termux)
+## 📦 Instalasi & Run (One-Shot Termux)
+
+Copy-tempel seluruh blok ini:
 
 ```bash
-pkg update && pkg upgrade -y
+termux-change-repo 2>/dev/null || true
+sed -i 's|https://mirror.textcord.xyz/termux/termux-main|https://packages-cf.termux.dev/apt/termux-main|g' $PREFIX/etc/apt/sources.list 2>/dev/null || true
+sed -i 's|https://mirror.textcord.xyz/termux/termux-x11|https://packages-cf.termux.dev/apt/termux-x11|g' $PREFIX/etc/apt/sources.list 2>/dev/null || true
+
+pkg update -y && pkg upgrade -y
 pkg install -y bash curl python git openssl jq
-git clone https://github.com/sknphantom55-spec/Webosint-grada.git
-cd Webosint-grada
-chmod +x webosint-termux.sh
+
+cd ~
+rm -rf Webosint-grada Webosint-grada-Termux
+git clone https://github.com/sknphantom55-spec/Webosint-grada-Termux.git
+cd Webosint-grada-Termux
+
+chmod +x *.sh
 bash webosint-termux.sh
